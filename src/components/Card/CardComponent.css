@@ -1,0 +1,52 @@
+/* CardComponent responsive styles */
+.card-component {
+  width: 100%;
+  max-width: 18rem; /* límite para pantallas grandes */
+  margin: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image (nota: coincide con className en CardComponent.jsx: card-component__image) */
+.card-component__image {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: calc(0.25rem - 1px);
+  border-top-right-radius: calc(0.25rem - 1px);
+}
+
+/* Asegura que el cuerpo crezca para que el botón quede al fondo */
+.card-component .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Empujar el botón hacia abajo si hay espacio */
+.card-component .btn {
+  margin-top: auto;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 576px) {
+  .card-component {
+    max-width: 100%;
+    margin: 0.5rem;
+  }
+  .card-component__image {
+    max-height: 180px;
+  }
+}
+
+@media (min-width: 992px) {
+  .card-component {
+    max-width: 20rem;
+  }
+  .card-component__image {
+    max-height: 260px;
+  }
+}
