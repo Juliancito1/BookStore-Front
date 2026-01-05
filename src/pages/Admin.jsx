@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Table, Button, Image, Container } from "react-bootstrap";
+import { AdminTable } from "../components/Table/AdminTable";
 
 export const Admin = () => {
+  const [showUsers, setShowUsers] = useState(false);
   const [books, setBooks] = useState([
     {
       id: 1,
@@ -19,69 +21,32 @@ export const Admin = () => {
     },
   ]);
 
-  const handleEdit = (id) => {
-    // Aquí puedes abrir un modal o navegar a la página de edición
-    console.log("Editar", id);
-  };
-
-  const handleDelete = (id) => {
-    console.log("Borrar", id);
-    
-  };
+  const [users, setUsers] = useState([
+    {
+      id: 1,
+      nombre: "Usuario1",
+      email: "G2rXm@example.com",
+    },
+    {
+      id: 2,
+      nombre: "Usuario2",
+      email: "l9PnI@example.com",
+    }])
 
   return (
     <Container className="py-4">
       <div className="d-flex justify-content-between">
-      <h2>Administración</h2>
-      <Button variant="success">+ Agregar Nuevo Libro</Button>
+        <h2>Administración</h2>
+        <Button variant="success">+ Agregar Nuevo Libro</Button>
       </div>
-<hr />
-      <Table responsive hover bordered className="mt-3 align-middle">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            <th>Imagen</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {books.map((b) => (
-            <tr key={b.id}>
-              <td>{b.nombre}</td>
-              <td>${b.precio.toFixed(2)}</td>
-              <td>{b.stock}</td>
-              <td>
-                <Image
-                  src={b.imagen}
-                  rounded
-                  width={80}
-                  height={80}
-                  alt={b.nombre}
-                />
-              </td>
-              <td>
-                <Button
-                  variant="outline-primary"
-                  size="sm"
-                  className="me-2"
-                  onClick={() => handleEdit(b.id)}
-                >
-                  Editar
-                </Button>
-                <Button
-                  variant="outline-danger"
-                  size="sm"
-                  onClick={() => handleDelete(b.id)}
-                >
-                  Borrar
-                </Button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
+      <Button onClick={() => setShowUsers(false)} className="btn-info">
+        Ver Libros
+      </Button>
+      <Button onClick={() => setShowUsers(true)} className="mx-lg-2 btn-dark">
+        Ver Usuarios
+      </Button>
+      <hr />
+      <AdminTable books={books} users={users} usersView={showUsers} />
     </Container>
   );
 };
