@@ -2,6 +2,8 @@ import { Container, Form, Button } from "react-bootstrap";
 import { Link } from "react-router";
 import "./login.css";
 import { useForm } from "react-hook-form";
+import { api } from "../../api/Axios";
+import Swal from "sweetalert2";
 
 export const Login = () => {
   const {
@@ -10,8 +12,24 @@ export const Login = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data) => {
+    try {
+      await api.post("/auth/login", data);
+
+      Swal.fire({
+        icon: "success",
+        title: "Login correcto",
+        text: "Bienvenido 👋",
+      });
+    } catch (error) {
+      const message = error.response?.data?.message || "Error inesperado";
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: message,
+      });
+    }
   };
 
   return (
