@@ -1,0 +1,73 @@
+import { Container, Form, Button } from "react-bootstrap";
+import { Link } from "react-router";
+import "./login.css";
+import { useForm } from "react-hook-form";
+
+export const Login = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = (data) => {
+    console.log(data);
+  };
+
+  return (
+    <Container className="d-flex justify-content-center align-items-center min-vh-100">
+      <div className="w-100 formWidth">
+        <h1 className="text-center mb-4">Login</h1>
+        <Form onSubmit={handleSubmit(onSubmit)}>
+          <Form.Group className="mb-3" controlId="formBasicEmail">
+            <Form.Label>Email</Form.Label>
+            <Form.Control
+              type="email"
+              className="w-100"
+              placeholder="Ingresar Email"
+              autoComplete="on"
+              {...register("email", {
+                required: "El email es obligatorio",
+                pattern: {
+                  value:
+                    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/,
+                  message: "Formato de email incorrecto",
+                },
+              })}
+            />
+            {errors.email && (
+              <p className="text-danger mt-2">{errors.email.message}</p>
+            )}
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="formBasicPassword">
+            <Form.Label>Contraseña</Form.Label>
+            <Form.Control
+              type="password"
+              className="w-100"
+              placeholder="Ingresar Contraseña"
+              autoComplete="on"
+              {...register("password", {
+                required: "La contraseña es obligatoria",
+                minLength: {
+                  value: 6,
+                  message: "La contraseña debe tener al menos 6 caracteres",
+                },
+              })}
+            />
+            {errors.password && (
+              <p className="text-danger mt-2">{errors.password.message}</p>
+            )}
+          </Form.Group>
+          <Button variant="primary" type="submit" className="w-100 mb-3">
+            Iniciar Sesión
+          </Button>
+          <div className="text-center">
+            <Link to="/forgot-password" className="text-decoration-none">
+              ¿Olvidaste tu contraseña?
+            </Link>
+          </div>
+        </Form>
+      </div>
+    </Container>
+  );
+};
