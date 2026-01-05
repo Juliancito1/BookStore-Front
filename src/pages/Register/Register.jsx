@@ -20,6 +20,19 @@ export const Register = () => {
     };
   }, [preview]);
 
+  const onFileChange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    setValue("avatar", file, { shouldValidate: true });
+
+    // revocar preview anterior si existe
+    if (preview) URL.revokeObjectURL(preview);
+
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+    } else {
+      setPreview(null);
+    }
+  };
 
   const onSubmit = (data) => {
     const formData = new FormData();
@@ -28,11 +41,15 @@ export const Register = () => {
     formData.append("email", data.email);
     formData.append("password", data.password);
 
-    if (data.avatar && data.avatar.length > 0) {
-      formData.append("avatar", data.avatar[0]);
+    if (data.avatar) {
+      formData.append("avatar", data.avatar);
     }
-    console.log("Form Data Submitted");
 
+    // Mostrar contenido de FormData (sólo para debug)
+    for (const pair of formData.entries()) console.log(pair[0], pair[1]);
+
+    // Ejemplo de envío:
+    // fetch('/api/register', { method: 'POST', body: formData })
   };
 
   return (
@@ -45,6 +62,7 @@ export const Register = () => {
             <Form.Control
               type="text"
               placeholder="Ej: juan123"
+              className="form-control-custom"
               {...register("username", {
                 required: "El nombre de usuario es obligatorio",
                 minLength: { value: 3, message: "Mínimo 3 caracteres" },
@@ -61,6 +79,7 @@ export const Register = () => {
               type="email"
               placeholder="Ingresar Email"
               autoComplete="on"
+              className="form-control-custom"
               {...register("email", {
                 required: "El email es obligatorio",
                 pattern: {
@@ -80,18 +99,12 @@ export const Register = () => {
             <Form.Control
               type="file"
               accept="image/png, image/jpeg, image/jpg"
-              {...register("avatar", {
-                required: "La imagen es obligatoria",
-                onChange: (e) => {
-                  const file = e.target.files[0];
-                  if (file) {
-                    setPreview(URL.createObjectURL(file));
-                  }
-                },
-              })}
+              className="form-control-custom"
+              {...register("avatar", { required: "La imagen es obligatoria" })}
+              onChange={onFileChange}
             />
             {preview && (
-              <div className="mt-3 text-center">
+              <div className="mt-3 text-center avatar-preview">
                 <Image
                   src={preview}
                   roundedCircle
@@ -112,6 +125,7 @@ export const Register = () => {
               type="password"
               placeholder="Ingresar Contraseña"
               autoComplete="on"
+              className="form-control-custom"
               {...register("password", {
                 required: "La contraseña es obligatoria",
                 minLength: {
@@ -125,7 +139,11 @@ export const Register = () => {
             )}
           </Form.Group>
 
-          <Button variant="primary" type="submit" className="w-100 mb-3">
+          <Button
+            variant="primary"
+            type="submit"
+            className="btn-primary-custom w-100 mb-3"
+          >
             Registrarse
           </Button>
 

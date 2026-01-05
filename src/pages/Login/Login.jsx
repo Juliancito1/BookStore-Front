@@ -23,7 +23,7 @@ export const Login = () => {
             <Form.Label>Email</Form.Label>
             <Form.Control
               type="email"
-              className="w-100"
+              className="form-control-custom w-100"
               placeholder="Ingresar Email"
               autoComplete="on"
               {...register("email", {
@@ -43,7 +43,7 @@ export const Login = () => {
             <Form.Label>Contraseña</Form.Label>
             <Form.Control
               type="password"
-              className="w-100"
+              className="form-control-custom w-100"
               placeholder="Ingresar Contraseña"
               autoComplete="on"
               {...register("password", {
@@ -58,12 +58,22 @@ export const Login = () => {
               <p className="text-danger mt-2">{errors.password.message}</p>
             )}
           </Form.Group>
-          <Button variant="primary" type="submit" className="w-100 mb-3">
+          <Button
+            variant="primary"
+            type="submit"
+            className="btn-primary-custom w-100 mb-3"
+          >
             Iniciar Sesión
           </Button>
           <div className="text-center">
             <Link to="/forgot-password" className="text-decoration-none">
               ¿Olvidaste tu contraseña?
+            </Link>
+          </div>
+          <div className="text-center mt-3">
+            <p className="">¿No tienes una cuenta?</p>
+            <Link to="/register" className="text-decoration-none">
+              Regístrate
             </Link>
           </div>
         </Form>

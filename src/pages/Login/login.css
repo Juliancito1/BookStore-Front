@@ -1,3 +1,111 @@
-.formWidth{
-  max-width: 500px;
+/* Diseño moderno, minimalista y responsive */
+
+:root {
+  --bg: #f6f8fa;
+  --card: rgba(255, 255, 255, 0.75);
+  --accent: linear-gradient(90deg, #6a9cff, #7be0d9);
+  --muted: #6b7280;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fondo sutil */
+body {
+  background: var(--bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+/* Contenedor del formulario (mobile-first) */
+.formWidth {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 8px 30px rgba(13, 38, 59, 0.08);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Títulos */
+.formWidth h1 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+/* Inputs minimalistas */
+.form-control-custom {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  color: #0f172a;
+}
+
+.form-control-custom:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(106, 156, 255, 0.12);
+  border-color: rgba(106, 156, 255, 0.8);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Labels y texto de ayuda */
+.form-label,
+.form-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Botón principal */
+.btn-primary-custom {
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(106, 156, 255, 0.12);
+  transition: transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(106, 156, 255, 0.14);
+}
+
+/* Enlaces */
+a.text-decoration-none {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Avatar preview */
+.avatar-preview img {
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 30px rgba(13, 38, 59, 0.09);
+}
+
+/* Errores */
+.text-danger {
+  font-size: 0.85rem;
+  color: #ef4444 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .formWidth {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  .formWidth h1 {
+    font-size: 1.2rem;
+  }
 }
