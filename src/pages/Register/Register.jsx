@@ -3,6 +3,7 @@ import { Container, Form, Button, Image } from "react-bootstrap";
 import { Link } from "react-router";
 import "../Login/login.css";
 import { useForm } from "react-hook-form";
+import { api } from "../../api/Axios";
 
 export const Register = () => {
   const {
@@ -21,11 +22,11 @@ export const Register = () => {
   }, [preview]);
 
     useEffect(() => {
-      register("avatar", { required: "La imagen es obligatoria" });
+      register("profilePic", { required: "La imagen es obligatoria" });
     }, [register]);
   const onFileChange = (e) => {
     const file = e.target.files && e.target.files[0];
-    setValue("avatar", file, { shouldValidate: true });
+    setValue("profilePic", file, { shouldValidate: true });
 
     // revocar preview anterior si existe
     if (preview) URL.revokeObjectURL(preview);
@@ -37,22 +38,22 @@ export const Register = () => {
     }
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     const formData = new FormData();
 
-    formData.append("username", data.username);
+    formData.append("name", data.name);
+    formData.append("surname", data.surname);
     formData.append("email", data.email);
     formData.append("password", data.password);
+    
 
-    if (data.avatar) {
-      formData.append("avatar", data.avatar);
+    if (data.profilePic) {
+      formData.append("profilePic", data.profilePic);
     }
 
-    // Mostrar contenido de FormData (sólo para debug)
-    for (const pair of formData.entries()) console.log(pair[0], pair[1]);
+    console.log(formData)
+    api.post("/auth/register", formData)
 
-    // Ejemplo de envío:
-    // fetch('/api/register', { method: 'POST', body: formData })
   };
 
   return (
@@ -64,15 +65,30 @@ export const Register = () => {
             <Form.Label>Nombre de usuario</Form.Label>
             <Form.Control
               type="text"
-              placeholder="Ej: juan123"
+              placeholder="Ej: juan"
               className="form-control-custom"
-              {...register("username", {
-                required: "El nombre de usuario es obligatorio",
+              {...register("name", {
+                required: "El nombre es obligatorio",
                 minLength: { value: 3, message: "Mínimo 3 caracteres" },
               })}
             />
-            {errors.username && (
-              <p className="text-danger mt-2">{errors.username.message}</p>
+            {errors.name && (
+              <p className="text-danger mt-2">{errors.name.message}</p>
+            )}
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="formUsername">
+            <Form.Label>Apellido</Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="Ej: martinez"
+              className="form-control-custom"
+              {...register("surname", {
+                required: "El apellido es obligatorio",
+                minLength: { value: 3, message: "Mínimo 3 caracteres" },
+              })}
+            />
+            {errors.surname && (
+              <p className="text-danger mt-2">{errors.name.message}</p>
             )}
           </Form.Group>
 
@@ -117,8 +133,8 @@ export const Register = () => {
                 />
               </div>
             )}
-            {errors.avatar && (
-              <p className="text-danger mt-2">{errors.avatar.message}</p>
+            {errors.profilePic && (
+              <p className="text-danger mt-2">{errors.profilePic.message}</p>
             )}
           </Form.Group>
 
