@@ -20,6 +20,9 @@ export const Register = () => {
     };
   }, [preview]);
 
+    useEffect(() => {
+      register("avatar", { required: "La imagen es obligatoria" });
+    }, [register]);
   const onFileChange = (e) => {
     const file = e.target.files && e.target.files[0];
     setValue("avatar", file, { shouldValidate: true });
@@ -100,7 +103,7 @@ export const Register = () => {
               type="file"
               accept="image/png, image/jpeg, image/jpg"
               className="form-control-custom"
-              {...register("avatar", { required: "La imagen es obligatoria" })}
+            
               onChange={onFileChange}
             />
             {preview && (
