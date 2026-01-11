@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Container, Form, Button, Image } from "react-bootstrap";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import "../Login/login.css";
 import { useForm } from "react-hook-form";
 import { api } from "../../api/Axios";
@@ -12,6 +12,7 @@ export const Register = () => {
     setValue,
     formState: { errors },
   } = useForm();
+  const navigate = useNavigate();
 
   const [preview, setPreview] = useState(null);
 
@@ -53,7 +54,7 @@ export const Register = () => {
 
     console.log(formData)
     api.post("/auth/register", formData)
-
+    navigate("/verifyEmail", {state: {email: data.email}})
   };
 
   return (

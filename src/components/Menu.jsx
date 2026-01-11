@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { Container, Nav, Navbar, NavDropdown, Image } from "react-bootstrap";
 import { Link } from "react-router";
 import { UserContext } from "../context/UserContext";
@@ -23,6 +23,8 @@ export const Menu = () => {
     })
   }
 
+  
+
   return (
     <>
       <Navbar expand="lg" className="bg-body-tertiary">
@@ -42,7 +44,7 @@ export const Menu = () => {
                   <NavDropdown
                     title={
                       <Image
-                        src={user.profilePic}
+                        src={import.meta.env.VITE_API_URL_IMAGES + "/" + user.profilePic}
                         roundedCircle
                         className="profilePic"
                       />

@@ -5,6 +5,7 @@ import { Menu } from "./components/Menu";
 import { Admin } from "./pages/Admin";
 import { Login } from "./pages/Login/Login";
 import { Register } from "./pages/Register/Register";
+import { VerifyEmail } from "./pages/verifyEmail/VerifyEmail";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/verifyEmail" element={<VerifyEmail />} />
       </Routes>
     </BrowserRouter>
   );
