@@ -12,15 +12,19 @@ export const Login = () => {
     formState: { errors },
   } = useForm();
 
+
   const onSubmit = async (data) => {
     try {
-      await api.post("/auth/login", data);
-
+      const res = await api.post("/auth/login", data, {
+        withCredentials: true,
+      });
+      console.log(res.data);
       Swal.fire({
         icon: "success",
         title: "Login correcto",
         text: "Bienvenido 👋",
       });
+      localStorage.setItem("user", JSON.stringify(res.data.data));
     } catch (error) {
       const message = error.response?.data?.message || "Error inesperado";
 
