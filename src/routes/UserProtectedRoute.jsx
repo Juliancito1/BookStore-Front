@@ -1,7 +1,13 @@
-import { Navigate } from "react-router-dom";
-import { useUser } from "../context/UserContext";
+import { Navigate } from "react-router";
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 export const UserProtectedRoute = ({ children }) => {
-  const { user } = useUser();
+  const { user, loading } = useContext(UserContext);
+
+  if (loading) {
+    return <div>Cargando...</div>;
+  }
+
   return <>{user ? children : <Navigate to="/login" replace />}</>;
 };
