@@ -6,24 +6,22 @@ import "./menu.css";
 import Swal from "sweetalert2";
 
 export const Menu = () => {
-  const {user, logout} = useContext(UserContext);
+  const { user, logout } = useContext(UserContext);
 
   const onLogout = () => {
     Swal.fire({
-      title: '¿Estás seguro de cerrar sesión?',
+      title: "¿Estás seguro de cerrar sesión?",
       showCancelButton: true,
-      icon: 'warning',
-      confirmButtonText: 'Cerrar Sesión',
-      cancelButtonText: 'Cancelar',
+      icon: "warning",
+      confirmButtonText: "Cerrar Sesión",
+      cancelButtonText: "Cancelar",
     }).then((result) => {
       if (result.isConfirmed) {
-        Swal.fire('Sesión cerrada', '', 'success');
+        Swal.fire("Sesión cerrada", "", "success");
         logout();
       }
-    })
-  }
-
-  
+    });
+  };
 
   return (
     <>
@@ -44,16 +42,25 @@ export const Menu = () => {
                   <NavDropdown
                     title={
                       <Image
-                        src={import.meta.env.VITE_API_URL_IMAGES + "/" + user.profilePic}
+                        src={
+                          import.meta.env.VITE_API_URL_IMAGES +
+                          "/" +
+                          user.profilePic
+                        }
                         roundedCircle
                         className="profilePic"
                       />
                     }
                     id="basic-nav-dropdown"
                   >
-                    <Link className="dropdown-item" to={"/admin"}>
-                      Admin
+                    <Link className="dropdown-item" to={"/edit-profile"}>
+                      Editar Perfil
                     </Link>
+                    {user.role === import.meta.env.VITE_ADMIN_ROLE && (
+                      <Link className="dropdown-item" to={"/admin"}>
+                        Admin
+                      </Link>
+                    )}
                     <Link
                       onClick={() => onLogout()}
                       className="btn btn-primary dropdown-item"

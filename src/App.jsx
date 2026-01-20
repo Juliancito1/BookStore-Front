@@ -6,6 +6,8 @@ import { Admin } from "./pages/Admin";
 import { Login } from "./pages/Login/Login";
 import { Register } from "./pages/Register/Register";
 import { VerifyEmail } from "./pages/verifyEmail/VerifyEmail";
+import { EditProfile } from "./pages/EditProfile/EditProfile";
+import { AdminProtectedRoute } from "./routes/AdminProtectedRoute";
 
 function App() {
   return (
@@ -13,10 +15,18 @@ function App() {
       <Menu />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route
+          path="/admin"
+          element={
+            <AdminProtectedRoute>
+              <Admin />
+            </AdminProtectedRoute>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verifyEmail" element={<VerifyEmail />} />
+        <Route path="/edit-profile" element={<EditProfile />} />
       </Routes>
     </BrowserRouter>
   );

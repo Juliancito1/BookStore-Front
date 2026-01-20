@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { UserContext } from "./UserContext";
-import {api} from "../api/Axios.js";
+import { api } from "../api/Axios.js";
 
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -11,7 +11,7 @@ export const UserProvider = ({ children }) => {
     const initAuth = async () => {
       try {
         const res = await api.get("/auth/me");
-        console.log(res, "Hola")
+        console.log(res, "Hola");
         setUser(res.data.user);
         localStorage.setItem("user", JSON.stringify(res.data.user));
       } catch {
@@ -39,8 +39,13 @@ export const UserProvider = ({ children }) => {
     }
   };
 
+  const updateUser = (userData) => {
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+  };
+
   return (
-    <UserContext.Provider value={{ user, loading, login, logout }}>
+    <UserContext.Provider value={{ user, loading, login, logout, updateUser }}>
       {children}
     </UserContext.Provider>
   );
