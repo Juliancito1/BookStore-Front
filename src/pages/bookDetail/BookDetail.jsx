@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { Container, Row, Col, Card, Button, Spinner } from "react-bootstrap";
-import { GetBookById } from "../queries/books/GetBookById";
+import { GetBookById } from "../../queries/books/GetBookById";
 import "./BookDetail.css";
 
 export const BookDetail = () => {
