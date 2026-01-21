@@ -7,6 +7,7 @@ import { Login } from "./pages/Login/Login";
 import { Register } from "./pages/Register/Register";
 import { VerifyEmail } from "./pages/verifyEmail/VerifyEmail";
 import { EditProfile } from "./pages/EditProfile/EditProfile";
+import { BookDetail } from "./pages/BookDetail";
 import { AdminProtectedRoute } from "./routes/AdminProtectedRoute";
 import { UserProtectedRoute } from "./routes/UserProtectedRoute";
 
@@ -16,6 +17,7 @@ function App() {
       <Menu />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/book/:id" element={<BookDetail />} />
         <Route
           path="/admin"
           element={
