@@ -1,7 +1,13 @@
 import React from "react";
 import { Button, Image, Table } from "react-bootstrap";
+import { useNavigate } from "react-router";
 
 export const AdminTable = ({ books, users, usersView }) => {
+  const navigate = useNavigate();
+
+  const handleEdit = (bookId) => {
+    navigate(`/admin/book/${bookId}/edit`);
+  };
   return (
     <Table responsive hover bordered className="mt-3 align-middle">
       {!usersView ? (
@@ -39,14 +45,14 @@ export const AdminTable = ({ books, users, usersView }) => {
                     variant="outline-primary"
                     size="sm"
                     className="me-2"
-                    onClick={() => handleEdit(b.id)}
+                    onClick={() => handleEdit(b._id || b.id)}
                   >
                     Editar
                   </Button>
                   <Button
                     variant="outline-danger"
                     size="sm"
-                    onClick={() => handleDelete(b.id)}
+                    onClick={() => handleDelete && handleDelete(b._id || b.id)}
                   >
                     Borrar
                   </Button>

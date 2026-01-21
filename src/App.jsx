@@ -2,7 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { Home } from "./pages/Home";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Menu } from "./components/Menu";
-import { Admin } from "./pages/Admin";
+import { Admin } from "./pages/adminPages/Admin";
+import { EditBook } from "./pages/adminPages/EditBook";
 import { Login } from "./pages/Login/Login";
 import { Register } from "./pages/Register/Register";
 import { VerifyEmail } from "./pages/verifyEmail/VerifyEmail";
@@ -23,6 +24,14 @@ function App() {
           element={
             <AdminProtectedRoute>
               <Admin />
+            </AdminProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/book/:id/edit"
+          element={
+            <AdminProtectedRoute>
+              <EditBook />
             </AdminProtectedRoute>
           }
         />
