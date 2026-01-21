@@ -1,9 +1,45 @@
 import React from "react";
 import { Button, Image, Table } from "react-bootstrap";
 import { useNavigate } from "react-router";
+import { DeleteBook } from "../../queries/books/DeleteBook";
+import Swal from "sweetalert2";
+import { GetBooks } from "../../queries/books/GetBooks";
 
-export const AdminTable = ({ books, users, usersView }) => {
+export const AdminTable = ({ books, setBooks, users, usersView }) => {
   const navigate = useNavigate();
+
+  const handleDelete = async (bookId) => {
+    const result = await Swal.fire({
+      title: "¿Estás seguro que quieres borrar este libro?",
+      text: "Este cambio es irreversible",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Sí",
+      cancelButtonText: "Cancelar",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      await DeleteBook(bookId);
+
+      Swal.fire({
+        title: "Libro borrado",
+        icon: "success",
+      });
+      
+      const res = await GetBooks();
+      setBooks(res)
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo borrar el libro",
+        icon: "error",
+      });
+    }
+  };
 
   const handleEdit = (bookId) => {
     navigate(`/admin/book/${bookId}/edit`);
@@ -52,7 +88,7 @@ export const AdminTable = ({ books, users, usersView }) => {
                   <Button
                     variant="outline-danger"
                     size="sm"
-                    onClick={() => handleDelete && handleDelete(b._id || b.id)}
+                    onClick={() => handleDelete(b._id)}
                   >
                     Borrar
                   </Button>

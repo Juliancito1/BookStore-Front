@@ -145,7 +145,7 @@ export const Admin = () => {
         Ver Usuarios
       </Button>
       <hr />
-      <AdminTable books={books} users={users} usersView={showUsers} />
+      <AdminTable books={books} setBooks={setBooks} users={users} usersView={showUsers} />
 
       {/* Modal para crear libro */}
       <Modal show={showModal} onHide={handleCloseModal} size="lg">
