@@ -1,25 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Table, Button, Image, Container } from "react-bootstrap";
 import { AdminTable } from "../components/Table/AdminTable";
+import { GetBooks } from "../queries/books/GetBooks";
 
 export const Admin = () => {
   const [showUsers, setShowUsers] = useState(false);
-  const [books, setBooks] = useState([
-    {
-      id: 1,
-      nombre: "Libro A",
-      precio: 19.99,
-      stock: 12,
-      imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcg3ZFcL6sAObKAc8xIpvKpk5T-pYqpIbb7w&s",
-    },
-    {
-      id: 2,
-      nombre: "Libro B",
-      precio: 9.5,
-      stock: 5,
-      imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcg3ZFcL6sAObKAc8xIpvKpk5T-pYqpIbb7w&s",
-    },
-  ]);
+  const [books, setBooks] = useState([])
 
   const [users, setUsers] = useState([
     {
@@ -32,6 +18,14 @@ export const Admin = () => {
       nombre: "Usuario2",
       email: "l9PnI@example.com",
     }])
+
+    useEffect(() => {
+      const fetchBooks = async () => {
+      const books = await GetBooks();
+      setBooks(books);
+    };
+    fetchBooks();
+  }, []);
 
   return (
     <Container className="py-4">

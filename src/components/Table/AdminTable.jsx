@@ -17,18 +17,22 @@ export const AdminTable = ({ books, users, usersView }) => {
           </thead>
           <tbody>
             {books.map((b) => (
-              <tr key={b.id}>
-                <td>{b.nombre}</td>
-                <td>${b.precio.toFixed(2)}</td>
+              <tr key={b._id}>
+                <td>{b.title}</td>
+                <td>${b.price.toFixed(2)}</td>
                 <td>{b.stock}</td>
                 <td>
-                  <Image
-                    src={b.imagen}
-                    rounded
-                    width={80}
-                    height={80}
-                    alt={b.nombre}
-                  />
+                  {b?.images && b.images.map((image) => (
+                    <Image
+                      src={import.meta.env.VITE_API_URL_PRODUCT_IMAGES + '/' + `${image}`}
+                      rounded
+                      className="mx-2"
+                      width={80}
+                      height={80}
+                      alt={b.title}
+                    />
+
+                  ))}
                 </td>
                 <td>
                   <Button
