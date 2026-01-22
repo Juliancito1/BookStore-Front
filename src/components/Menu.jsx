@@ -28,7 +28,7 @@ export const Menu = () => {
       <Navbar expand="lg" className="bg-body-tertiary">
         <Container>
           <Link to={"/"} className="navbar-brand">
-            React-Bootstrap
+            BookStore
           </Link>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
