@@ -12,7 +12,7 @@ export const EditBook = () => {
   const [loading, setLoading] = useState(false);
   const [bookLoading, setBookLoading] = useState(true);
   const [imagePreviews, setImagePreviews] = useState([]);
-  const [originalImages, setOriginalImages] = useState([]); // Imágenes originales del libro
+  const [originalImages, setOriginalImages] = useState([]);
 
   const {
     register,

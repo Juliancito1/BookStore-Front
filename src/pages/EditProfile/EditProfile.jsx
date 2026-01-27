@@ -74,7 +74,7 @@ export const EditProfile = () => {
         formData.append("profilePic", data.profilePic);
       }
 
-      const res = await api.put(`/users/${user._id}`, formData, {
+      const res = await api.put(`/users/${user.id}`, formData, {
         withCredentials: true,
       });
       console.log(res.data);
