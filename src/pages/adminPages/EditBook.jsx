@@ -37,7 +37,7 @@ export const EditBook = () => {
 
         // Guardar y mostrar imágenes existentes
         if (bookData.images) {
-          const images = bookData.productImages || bookData.images;
+          const images = bookData.images;
           setOriginalImages(images); // Guardar imágenes originales
           const previews = images.map((img) =>
             `${import.meta.env.VITE_API_URL_PRODUCT_IMAGES}/${img}`
@@ -124,9 +124,6 @@ export const EditBook = () => {
 
       await api.put(`/products/${id}`, formData, {
         withCredentials: true,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
       });
 
       Swal.fire({

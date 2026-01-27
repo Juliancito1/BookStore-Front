@@ -67,14 +67,13 @@ export const EditProfile = () => {
 
       formData.append("name", data.name);
       formData.append("surname", data.surname);
-      formData.append("email", data.email);
       console.log(user._id);
 
       if (data.profilePic) {
         formData.append("profilePic", data.profilePic);
       }
 
-      const res = await api.put(`/users/${user.id}`, formData, {
+      const res = await api.put(`/users/${user._id}`, formData, {
         withCredentials: true,
       });
       console.log(res.data);
@@ -150,6 +149,7 @@ export const EditProfile = () => {
               placeholder="Ingresar Email"
               autoComplete="on"
               className="form-control-custom"
+              disabled
               {...register("email", {
                 required: "El email es obligatorio",
                 pattern: {
